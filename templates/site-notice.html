@@ -1,0 +1,23 @@
+<article class="article" style="max-width:72ch">
+{% if notice_kind == 'privacy' %}
+  <h1>{{ notice.privacy }}</h1>
+  <h2>{{ notice.who }}</h2>
+  <p>{{ notice.intro }}</p>
+  {% include 'society-address.html' %}
+  <h2>{{ notice.use }}</h2>
+  {% for key in ['enquiry','member','news','order','gift'] %}<p>{{ notice[key] }}</p>{% endfor %}
+  <h2>{{ notice.web }}</h2>
+  <p>{{ notice.storage }}</p>
+  <p>{{ notice.providers }}</p>
+  <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> · <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a> · <a href="https://resend.com/legal/dpa">Resend</a> · <a href="https://www.paypal.com/uk/legalhub/paypal/privacy-full">PayPal</a></p>
+  <h2>{{ notice.rights }}</h2>
+  <p>{{ notice.rightstext }} <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a></p>
+{% else %}
+  <h1>{{ notice.trade }}</h1>
+  {% include 'society-address.html' %}
+  <h2>{{ notice.sell }}</h2><p>{{ notice.dispatch }}</p>
+  <h2>{{ notice.cancel }}</h2><p>{{ notice.canceltext }}</p><p>{{ notice.refund }}</p>
+  <h2>{{ notice.form }}</h2>
+  <p>{% for line in notice.formtext.splitlines() %}{{ line|e }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+{% endif %}
+</article>

@@ -54,7 +54,9 @@ for (const form of forms) {
     const body = Object.fromEntries(new FormData(form));
     if (membership) {
       body.message = 'Membership request: ' + body.membership;
+      body.message += body.noMemberNews ? '\nMember news emails: declined.' : '\nMember news emails: no opt-out requested.';
       delete body.membership;
+      delete body.noMemberNews;
     }
     try {
       await sendContact(body, key);

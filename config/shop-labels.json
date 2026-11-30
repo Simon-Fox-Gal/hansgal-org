@@ -31,7 +31,7 @@
     "total": "Full order total (GBP)",
     "postage_note": "Postage is charged once per order, regardless of the number of CDs.",
     "privacy": "Your name, email and delivery address are used by the Society to fulfil this order. Payment details are entered only on PayPal.",
-    "place_order": "Place order & continue",
+    "place_order": "Order and pay",
     "invalid_postcode": "Please enter a valid UK postcode. Delivery to the Channel Islands or Isle of Man is not available yet.",
     "setup_pending": "Online ordering is being prepared. No order has been placed or payment taken.",
     "submitting": "Recording your order…",
@@ -59,7 +59,9 @@
     "cd_count": "CDs",
     "payment_next": "Place your order first. Then pay the full order total using the order reference shown on your confirmation screen. You can print or save those instructions. Your CDs will be dispatched after payment is received.",
     "bank_instructions": "Bank details are sent by email.",
-    "cheque_instructions": "Make your sterling cheque payable to: The Hans Gál Society\n\nSend to:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland"
+    "cheque_instructions": "Make your sterling cheque payable to: The Hans Gál Society\n\nSend to:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland",
+    "privacy_link": "Privacy and cookies",
+    "order_terms": "CD orders and returns"
   },
   "de": {
     "shop": "HGS-CD-Shop",
@@ -93,7 +95,7 @@
     "total": "Gesamtbetrag der Bestellung (GBP)",
     "postage_note": "Die Versandpauschale gilt einmal pro Bestellung, unabhängig von der Anzahl der CDs.",
     "privacy": "Die Gesellschaft verwendet Ihren Namen, Ihre E-Mail-Adresse und Lieferadresse zur Bearbeitung dieser Bestellung. Zahlungsdaten geben Sie nur bei PayPal ein.",
-    "place_order": "Bestellung aufgeben und weiter",
+    "place_order": "Zahlungspflichtig bestellen",
     "invalid_postcode": "Bitte geben Sie eine gültige britische Postleitzahl ein. Auf die Kanalinseln und die Isle of Man liefern wir derzeit nicht.",
     "setup_pending": "Die Online-Bestellung wird vorbereitet. Es wurde keine Bestellung aufgegeben und keine Zahlung vorgenommen.",
     "submitting": "Ihre Bestellung wird erfasst …",
@@ -121,7 +123,9 @@
     "cd_count": "CDs",
     "payment_next": "Geben Sie zuerst Ihre Bestellung auf. Bezahlen Sie anschließend den Gesamtbetrag und geben Sie die Bestellnummer an, die auf der Bestätigungsseite erscheint. Sie können diese Zahlungsanweisungen ausdrucken oder speichern. Ihre CDs werden nach Zahlungseingang versandt.",
     "bank_instructions": "Die Bankverbindung wird per E-Mail zugesandt.",
-    "cheque_instructions": "Stellen Sie Ihren Scheck in Pfund Sterling aus auf: The Hans Gál Society\n\nSenden an:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland"
+    "cheque_instructions": "Stellen Sie Ihren Scheck in Pfund Sterling aus auf: The Hans Gál Society\n\nSenden an:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland",
+    "privacy_link": "Datenschutz und Cookies",
+    "order_terms": "CD-Bestellung und Rückgabe"
   },
   "fr": {
     "shop": "Boutique de CD HGS",
@@ -155,7 +159,7 @@
     "total": "Total de la commande (GBP)",
     "postage_note": "Les frais de port sont facturés une seule fois par commande, quel que soit le nombre de CD.",
     "privacy": "La Société utilise votre nom, votre e-mail et votre adresse pour traiter cette commande. Les données de paiement sont saisies uniquement sur PayPal.",
-    "place_order": "Passer commande et continuer",
+    "place_order": "Commander avec obligation de paiement",
     "invalid_postcode": "Veuillez saisir un code postal britannique valide. La livraison aux îles Anglo-Normandes et à l’île de Man n’est pas encore disponible.",
     "setup_pending": "La commande en ligne est en préparation. Aucune commande ni aucun paiement n’a été effectué.",
     "submitting": "Enregistrement de votre commande…",
@@ -183,7 +187,9 @@
     "cd_count": "CD",
     "payment_next": "Passez d’abord votre commande. Réglez ensuite le montant total en indiquant la référence affichée sur la page de confirmation. Vous pourrez imprimer ou enregistrer ces instructions. Vos CD seront expédiés après réception du paiement.",
     "bank_instructions": "Les coordonnées bancaires sont envoyées par e-mail.",
-    "cheque_instructions": "Libellez votre chèque en livres sterling à l’ordre de: The Hans Gál Society\n\nEnvoyer à:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland"
+    "cheque_instructions": "Libellez votre chèque en livres sterling à l’ordre de: The Hans Gál Society\n\nEnvoyer à:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland",
+    "privacy_link": "Confidentialité et cookies",
+    "order_terms": "Commandes et retours de CD"
   },
   "ja": {
     "shop": "HGS CDショップ",
@@ -217,7 +223,7 @@
     "total": "ご注文の総合計（英ポンド）",
     "postage_note": "送料はCDの枚数にかかわらず、1回の注文につき一律です。",
     "privacy": "協会はご注文の処理のために氏名、メールアドレス、配送先住所を使用します。決済情報はPayPal上でのみ入力します。",
-    "place_order": "注文して次へ",
+    "place_order": "支払い義務を伴う注文を確定する",
     "invalid_postcode": "有効な英国の郵便番号を入力してください。チャネル諸島とマン島への配送は現在ご利用いただけません。",
     "setup_pending": "オンライン注文は準備中です。注文の確定やお支払いは行われていません。",
     "submitting": "ご注文を登録しています…",
@@ -245,6 +251,8 @@
     "cd_count": "CD",
     "payment_next": "先に注文を確定してください。その後、確認画面に表示される注文参照番号を添えて、ご注文の総額をお支払いください。支払案内は印刷または保存できます。CDは入金確認後に発送します。",
     "bank_instructions": "振込先はメールでお送りします。",
-    "cheque_instructions": "英ポンド建て小切手の受取人: The Hans Gál Society\n\n送付先:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland"
+    "cheque_instructions": "英ポンド建て小切手の受取人: The Hans Gál Society\n\n送付先:\n67 Osbaldwick Village\nOsbaldwick\nYork YO10 3NP\nEngland",
+    "privacy_link": "プライバシーとCookie",
+    "order_terms": "CDの注文と返品"
   }
 }

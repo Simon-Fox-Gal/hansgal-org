@@ -1,4 +1,4 @@
-import {sendContact} from './contacts.js?v=4';
+import {sendContact} from './contacts.js?v=5';
 
 const support = document.getElementById('hgs-donate');
 const choice = document.getElementById('hgs-join-choice');

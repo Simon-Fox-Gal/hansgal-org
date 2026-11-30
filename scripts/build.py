@@ -107,6 +107,7 @@ def make_site(base_path='', review=True, language='en', active_languages=None, i
             return (translate_template(source,language) if language!='en' else source),filename,uptodate
     env=Environment(loader=LocaleLoader(ROOT/'templates'),autoescape=False,undefined=ChainableUndefined,keep_trailing_newline=True,finalize=lambda v:'' if v is None else v)
     env.globals['language']=language
+    env.globals['notice']=json.loads((ROOT/'locales/site-notices.json').read_text(encoding='utf8'))[language]
     ref_ui=json.loads((ROOT/'config/reference-labels.json').read_text(encoding='utf8'))[language]
     env.globals['shop_text']=json.loads((ROOT/'config/shop-labels.json').read_text(encoding='utf8'))[language]
     def shop_offer(record):
@@ -228,7 +229,7 @@ def make_site(base_path='', review=True, language='en', active_languages=None, i
         if value.startswith('/storage/audiosamples/'):
             return AUDIO_BASE+'/'+quote(unquote(value[len('/storage/audiosamples/'):]),safe='')
         if value.startswith('/') and not value.startswith('//'):
-            if language!='en' and ((language=='de' and urlsplit(value).path in STANDALONE_GERMAN) or value=='/' or re.match(r'^/(?:hansgal|news|works|recordings|booksandarticles|audiosamples|publishers|bibliography|photos|faqs?|contacts|hansgalsociety|comments|donate|search|score-basket)(?:/|\?|$)',value)):
+            if language!='en' and ((language=='de' and urlsplit(value).path in STANDALONE_GERMAN) or value=='/' or re.match(r'^/(?:hansgal|news|works|recordings|booksandarticles|audiosamples|publishers|bibliography|photos|faqs?|contacts|hansgalsociety|comments|donate|search|score-basket|privacy|cd-orders)(?:/|\?|$)',value)):
                 value=lang_prefix+value
             return base_path+value
         if value.startswith(('storage/','gfx/','imageflow/')):
@@ -268,7 +269,7 @@ def make_site(base_path='', review=True, language='en', active_languages=None, i
         head='<meta name="hansgal-audio-base" content="'+html.escape(AUDIO_BASE,quote=True)+'" />\n'
         head+='<meta name="hansgal-base" content="'+base_path+'" />\n<link rel="canonical" href="https://hansgal.org'+html.escape(localized,quote=True)+'" />\n'
         for lang,language_prefix in [(l,prefix(l)) for l in active_languages]+[('x-default','')]:head+='<link rel="alternate" hreflang="'+lang+'" href="https://hansgal.org'+html.escape(language_prefix+route,quote=True)+'" />\n'
-        head+='<script defer src="'+base_path+'/app/language.js"></script>\n'
+        head+='<script defer src="'+base_path+'/app/language.js?v=notices1"></script>\n'
         head+='<script defer src="'+base_path+'/app/editorial-bridge.js"></script>\n'
         markup=markup.replace('</head>',head+'</head>',1)
         markup=markup.replace('<head>','<head><script src="'+base_path+'/app/locale-'+language+'.js"></script>',1)
@@ -303,6 +304,8 @@ def make_site(base_path='', review=True, language='en', active_languages=None, i
         news_headline=' '.join(html.unescape(re.sub('<[^>]+>','',news_headline)).split())
     page('/','main',featured_recordings=recordings[:3],news_headline=news_headline)
     page('/score-basket','score-basket')
+    page('/privacy','site-notice',notice_kind='privacy')
+    page('/cd-orders','site-notice',notice_kind='orders')
     page('/hansgal','hansgal_index',**bio_shared,biography_intro=by_id['heading']['1']['body'],biography_extra=[r for r in tables['menu'] if r['mainmenu']=='hansgal' and r['hidden']!='yes' and r['id'] not in biography.CHAPTER_IDS])
     for menu in tables['menu']:
         section=menu['mainmenu']; id=menu['id']; route=f'/{section}/{id}'

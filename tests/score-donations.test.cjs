@@ -4,9 +4,9 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../app/scores.
 const decode=s=>s.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,(_,c)=>c[0]==='#'?String.fromCodePoint(c[1].toLowerCase()==='x'?parseInt(c.slice(2),16):Number(c.slice(1))):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '})[c.toLowerCase()]);
 const row=(id,title,opus_no='',extra={})=>({id,title,opus_no,score_available:'yes',score_file:'/storage/scores/test.pdf',score_suggested_donation:'10',...extra});
 async function basket(rows,chosen=rows.map(r=>r.id),lang='en',remembered=null){
- const elements={},local=new Map([['hansgal-scores',JSON.stringify(chosen)]]),session=new Map();
+ const elements={},local=new Map(),session=new Map([['hansgal-scores',JSON.stringify(chosen)]]);
  if(remembered)session.set('hansgal-donation',JSON.stringify(remembered));
- const storage=map=>({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});
+ const storage=map=>({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
  const target={querySelectorAll:()=>[],set innerHTML(html){
   this.html=html;for(const key of Object.keys(elements))delete elements[key];
   if(html.includes('id="score-donation"'))elements['score-donation']={};

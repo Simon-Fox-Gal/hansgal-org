@@ -51,14 +51,14 @@
           <span data-gift-confirm>{{ gift.confirm }}</span>
         </label>
       </fieldset>
-      <p class="hgs-note">{{ gift.privacy }} <a href="#society-privacy">{{ gift.privacy_link }}</a></p>
+      <p class="hgs-note">{{ gift.privacy }} <a href="/privacy/">{{ gift.privacy_link }}</a></p>
       <div class="contact-trap" aria-hidden="true"><label>{{ contact_copy[13] }}<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="hgs-button hgs-secondary" type="submit">{{ gift.send }}</button>
       <p role="status" aria-live="polite" data-gift-status></p>
     </form>
   </div>
 </div>
-<script type="module" src="/app/society-support.js?v=2"></script>
+<script type="module" src="/app/society-support.js?v=3"></script>
 {% else %}
 <div id="hgs-giftaid" class="hgs-gift-previous">
   <p><span>{{ gift.already_prompt }}</span> <a href="#hgs-giftaid" aria-controls="hgs_giftaid_form" aria-expanded="false" data-gift-previous>{{ gift.already }}</a></p>

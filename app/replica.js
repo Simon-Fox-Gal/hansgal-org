@@ -85,7 +85,6 @@
     player(target,track.filename,true);remember({chosenfile:selected});
   }
   function viewMode(mode) {
-    try{sessionStorage.setItem('hansgal-recording-view',mode);}catch{}
     const browser=document.querySelector('.recording-browser');if(!browser)return;
     browser.classList.toggle('flow-view',mode==='coverflow');
     if(mode==='coverflow')browser.open=true;
@@ -132,7 +131,7 @@
       document.getElementById('audioform').onsubmit=e=>{e.preventDefault();submit('audioform');};
       if(params.chosenwork!==undefined){document.querySelector('[name=chosenwork]').value=params.chosenwork;selectAudio(params.chosenwork,params.chosenfile??null);}
     }
-    if(path==='/recordings'||/^\/recordings\/\d+$/.test(path))viewMode(params.view||(()=>{try{return sessionStorage.getItem('hansgal-recording-view');}catch{return null;}})()||'coverlist');
+    if(path==='/recordings'||/^\/recordings\/\d+$/.test(path))viewMode(params.view||'coverlist');
     if(path==='/search')search(params.keyword||'');
     if(path==='/comments') {
       const form=document.querySelector('.article form');
