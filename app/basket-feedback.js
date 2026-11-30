@@ -4,7 +4,15 @@
  const lang=document.documentElement.lang||'en',l=window.HansgalShopLabels[lang]||window.HansgalShopLabels.en;
  const base=document.querySelector('meta[name=hansgal-base]')?.content||'';
  const basketUrl=base+(lang==='en'?'':'/'+lang)+'/score-basket/';
- const read=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}};
+ for (const key of ['hansgal-scores','hansgal-cds']) {
+  try {
+   const previous = localStorage.getItem(key);
+   if (previous === null) continue;
+   if (previous !== '[]' && sessionStorage.getItem(key) === null) sessionStorage.setItem(key, previous);
+   localStorage.removeItem(key);
+  } catch {}
+ }
+ const read=key=>{try{const value=JSON.parse(sessionStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}};
  let data=null,timer;
  const scoreSvg='<path class="icon-page" d="M6 2.5h10l6 6V25.5H6Z"/><path class="icon-line" d="M16 2.5v6h6M11.5 12.5v7.2a2.5 2.5 0 1 1-1.5-2.3m1.5-4.9 5-1.2v6.5a2.5 2.5 0 1 1-1.5-2.3"/>';
  const cdSvg='<circle class="icon-disc" cx="14" cy="14" r="10.5"/><circle class="icon-line" cx="14" cy="14" r="3.2"/><circle class="icon-hole" cx="14" cy="14" r="1"/><path class="icon-shine" d="M6.3 7.8a10 10 0 0 1 4-3l2.1 6.2a3.4 3.4 0 0 0-1.5 1.2Zm15.4 12.4a10 10 0 0 1-4 3L15.6 17a3.4 3.4 0 0 0 1.5-1.2Z"/>';

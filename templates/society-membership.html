@@ -23,6 +23,8 @@
           </select>
         </div>
       </div>
+      <label><input type="checkbox" name="noMemberNews"> {{ notice.optout }}</label>
+      <p class="hgs-note"><a href="/privacy/">{{ notice.privacy }}</a></p>
       <div class="contact-trap" aria-hidden="true"><label>{{ contact_copy[13] | e }}<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="hgs-button-row"><button class="hgs-button" type="submit" disabled>{{ membership.send | e }}</button></div>
       <p role="status" aria-live="polite" data-contact-status>{{ contact_copy[9] | e }}</p>
@@ -31,4 +33,4 @@
   </div>
 </section>
 <link rel="stylesheet" href="/app/contacts.css">
-<script type="module" src="/app/contacts.js?v=4"></script>
+<script type="module" src="/app/contacts.js?v=5"></script>

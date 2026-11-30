@@ -10,7 +10,7 @@ vm.runInNewContext(source,{location,document:{documentElement:{lang:'de'},queryS
 location.search='?title=Trio&ordercolumn=year_of_composition&orderby=DESC';
 location.hash='#results';events.en();
 assert.equal(links[0].href,'/hansgal-org/works/'+location.search+'#results');
-assert.equal(saved['hansgal-language'],'en');
+assert.deepEqual(saved,{});
 events.de();assert.equal(links[1].href,'/hansgal-org/de/works/'+location.search+'#results');
-assert.equal(saved['hansgal-language'],'de');
+assert.deepEqual(saved,{});
 console.log('PASS: language links preserve current search, sorting and fragment after client navigation.');

@@ -18,7 +18,7 @@
  const q=new URLSearchParams(location.search).get('keyword')||'';
  document.querySelectorAll('input[name=keyword]').forEach(i=>i.value=q);
  document.getElementById('reset-catalogue')?.addEventListener('click',()=>{const f=document.getElementById('worksform');f.reset();f.requestSubmit();});
- document.getElementById('recording-view-toggle')?.addEventListener('click',()=>{const browser=document.querySelector('.recording-browser');window.Hansgal?.viewMode(browser?.classList.contains('flow-view')?'coverlist':'coverflow');});
+ document.getElementById('recording-view-toggle')?.addEventListener('click',()=>{const browser=document.querySelector('.recording-browser');const mode=browser?.classList.contains('flow-view')?'coverlist':'coverflow';window.Hansgal?.viewMode(mode);const url=new URL(location.href);url.searchParams.set('view',mode);history.replaceState(null,'',url);});
  // Give authored content its proper heading hierarchy without rewriting the content fields.
  document.querySelectorAll('.article input[type=radio]').forEach(input=>{if(input.labels.length)return;let next=input.nextSibling;if(next?.nodeType===Node.TEXT_NODE){const label=document.createElement('label');input.before(label);label.append(input,next);}});
  const dialog=document.createElement('dialog');dialog.className='image-dialog';dialog.setAttribute('aria-label',t('Image viewer','Bildansicht'));

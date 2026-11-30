@@ -7,8 +7,8 @@
  const t=(en,ger)=>window.HansgalLocale?.labels?.[en]??(de?ger:en);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let rows=[],chosen=[],pageText={};
- try{const v=JSON.parse(localStorage.getItem('hansgal-scores')||'[]');if(Array.isArray(v))chosen=[...new Set(v.filter(x=>typeof x==='string'))];}catch{}
- const save=()=>{try{localStorage.setItem('hansgal-scores',JSON.stringify(chosen));}catch{}document.dispatchEvent(new CustomEvent('hansgal-basket-changed'));};
+ try{const v=JSON.parse(sessionStorage.getItem('hansgal-scores')||'[]');if(Array.isArray(v))chosen=[...new Set(v.filter(x=>typeof x==='string'))];}catch{}
+ const save=()=>{try{if(chosen.length)sessionStorage.setItem('hansgal-scores',JSON.stringify(chosen));else sessionStorage.removeItem('hansgal-scores');}catch{}document.dispatchEvent(new CustomEvent('hansgal-basket-changed'));};
  const title=r=>de?(r.title_de||r.title):r.title;
  const scoreFiles=r=>{const paths=String(r.score_file||'').split(/\r?\n/).map(s=>s.trim()).filter(path=>/^\/storage\/scores\/[^/]+\.pdf$/.test(path));const labels=String((de?r.score_file_titles_de:r.score_file_titles)||'').split(/\r?\n/);return paths.map((path,i)=>({path,label:labels[i]?.trim()||t('Download PDF','PDF herunterladen')+(paths.length>1?' '+(i+1):'')}));};
  // PayPal Payments Standard: item_name/item_number 127 characters; custom
