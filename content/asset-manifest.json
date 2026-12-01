@@ -5977,5 +5977,11 @@
     "path": "/storage/userfiles/hans-gal-society-logo-rgb.jpg",
     "bytes": 185144,
     "sha256": "fd97b29fc18c22e6cbce9e5b3b79fa9be9470bd1ba0af1812a3947d3c06e946c"
+  },
+  {
+    "source_path": "storage/recordingcovers/venticordi-pas-de-trois-nv6680.jpg",
+    "path": "/storage/recordingcovers/venticordi-pas-de-trois-nv6680.jpg",
+    "bytes": 103595,
+    "sha256": "d5fa827c905acd627271e77117b1f344b5b78ec338c8f8c5ec9d3da27c0918a8"
   }
 ]

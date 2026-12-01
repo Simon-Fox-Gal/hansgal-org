@@ -61,6 +61,8 @@
   const walk=e=>{
    if(e.nodeType===3){if(e.textContent.trim())lastBreak=false;row.append(e);return;}
    if(e.nodeType!==1){row.append(e);return;}
+   // Keep modern concert cards and their anchors intact in the archive.
+   if(e.matches('section:has(> .news-event-panel)')){flush();row.append(e);flush();return;}
    if(e.tagName==='BR'){if(lastBreak)flush();else{row.append(e);lastBreak=true;}return;}
    if(e.tagName==='LI'){flush();row.append(...e.childNodes);flush();return;}
    if(/^(P|DIV|SECTION|ARTICLE|BLOCKQUOTE|TABLE|TBODY|TR|TD|UL|OL|LI|CENTER)$/.test(e.tagName)){flush();[...e.childNodes].forEach(walk);flush();if(e.id){const anchor=node('span');anchor.id=e.id;fragment.append(anchor);}return;}
@@ -73,11 +75,11 @@
  function rangeContents(start,end,container){const r=document.createRange();r.setStartBefore(start);end?r.setEndBefore(end):r.setEnd(container,container.childNodes.length);return r.extractContents();}
  if(source){
   if(page==='news-68'){
-   const concerts=[...source.querySelectorAll('section:has(> .news-event-panel)')];
    const walker=document.createTreeWalker(source,NodeFilter.SHOW_TEXT);let boundary;while(walker.nextNode()){if(/^(PAST EVENTS|VERGANGENE VERANSTALTUNGEN|ÉVÉNEMENTS PASSÉS|過去の催し)/.test(walker.currentNode.textContent.trim())){boundary=walker.currentNode;break;}}
    if(boundary){
     const r=document.createRange();r.setStartBefore(boundary);r.setEnd(source,source.childNodes.length);const old=r.extractContents();
     const latest=node('section','ref-current'),archive=node('section','ref-archive');latest.id='current-events';archive.id='event-archive';latest.append(...source.childNodes);archive.append(old);source.append(latest,archive);
+    const concerts=[...latest.querySelectorAll('section:has(> .news-event-panel)')];
     if(concerts.length){
     const first=node('article','ref-event');const before=document.createRange();before.setStart(latest,0);before.setEndBefore(concerts[0]);first.append(before.extractContents());latest.prepend(first);for(const concert of concerts){concert.classList.add('ref-event');latest.append(concert);}
     [...latest.children].filter(e=>e!==first&&!concerts.includes(e)&&!text(e)&&!e.querySelector('a,img')).forEach(e=>e.remove());

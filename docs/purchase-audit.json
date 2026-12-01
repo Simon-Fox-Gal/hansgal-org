@@ -2684,6 +2684,19 @@
       ],
       "note": "Schott T 4282 / EAN 4010229042824 / Clarino CD Vol. 9 verified with publisher and Stretta. CD contains complete recordings including Promenadenmusik, not sheet music. Publication year 1998 from retailer. Orchestra, conductor, track numbering and timings are not identified in consulted listings; do not infer credits from other recordings. No independent review or digital listening offer confirmed.",
       "checked_date": "2026-10-05"
+    },
+    {
+      "id": "103",
+      "title": "Pas de Trois — VentiCordi Chamber Music",
+      "status": "partially_verified",
+      "checked_date": "2026-12-01",
+      "sources": [
+        "https://www.prestomusic.com/classical/products/9753727--pas-de-trois",
+        "https://music.apple.com/us/album/pas-de-trois/1792161434",
+        "https://www.venticordi.com/pasdetrois",
+        "https://www.navonarecords.com/catalog/nv6680/"
+      ],
+      "note": "Exact NV6680 download offer and Apple Music album confirmed. Ensemble advertises CDs, but the linked py.pl checkout returned 404 during verification; no direct CD-buy button is presented. Artist page retained for CD enquiries."
     }
   ]
 }
