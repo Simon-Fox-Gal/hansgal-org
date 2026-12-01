@@ -1,6 +1,10 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..');
-const sensitive=/\b\d{2}[- ]\d{2}[- ]\d{2}\b.*(?:Account|account)|\bGB\d{2}\s*LOYD\b|\bLOYD\s*GB\b/;
+const sensitive=/\b\d{2}([- ])\d{2}\1\d{2}\b.*(?:Account|account)|\bGB\d{2}\s*LOYD\b|\bLOYD\s*GB\b/;
+// A date followed by a time must not look like a sort code in compact JSON.
+assert(!sensitive.test('2027-01-20 19:30 concert; a historical account'));
+assert(sensitive.test('12-34-56 Account'));
+assert(sensitive.test('12 34 56 account'));
 for(const dir of ['app','content','config','dist']){
  function walk(p){for(const e of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else if(/\.(html?|js|json|txt|xml)$/i.test(e.name))assert(!sensitive.test(fs.readFileSync(f,'utf8')),f+' exposes banking details');}}
  walk(path.join(root,dir));
