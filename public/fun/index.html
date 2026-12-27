@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
+<title>Hans Gál · Private screening</title>
+<style>body{margin:0;color:#ffe5bd;background:#130e11;font:1.25rem/1.5 Georgia,serif;text-align:center}p{margin:35vh auto;max-width:24em;padding:1rem}iframe{display:block;width:100%;height:100vh;height:100dvh;border:none}</style></head>
+<body><p>Please use the complete invitation link to open this screening.</p>
+<script>
+async function show(){
+ const read=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const token=location.hash.slice(1);
+ if(!/^[a-zA-Z0-9_-]{22}$/.test(token))return;
+ const key=await crypto.subtle.importKey('raw',read(token.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt']);
+ const data=read('WidRrD1xWfc6oCqXiQ2vs2+YohgBTlyjO/EwpegiZkSNoNFoKl8vw+kO1VLh49j+be6ruCyZ9V3MtwSiN/rn7sJQFfq9scKQYkLgwgKAwwFcyfecdY7WL3PGxkT+IEyzdHKpRXjyT/s=');
+ const url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)));
+ const frame=document.createElement('iframe');
+ frame.title='Hans Gál · Private screening';frame.allow='fullscreen; autoplay; picture-in-picture';frame.allowFullscreen=true;
+ frame.referrerPolicy='no-referrer';frame.src=url;document.body.replaceChildren(frame);
+}
+show().catch(()=>{});
+window.addEventListener('hashchange',()=>location.reload());
+</script></body></html>
