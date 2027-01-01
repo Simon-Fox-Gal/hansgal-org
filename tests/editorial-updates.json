@@ -73,10 +73,10 @@
       "body": "e4b2d8ee9f731521fe286bc6e576496ca6ed77033332475b73cd20aaf92d2074"
     },
     "68": {
-      "body": "4956cba31809ed14f1fb7b712a64588e1e4c73a2a2e021f51f713426604eea98",
-      "body_de": "50e7eb850706bd8632b52c3593a7a188aa056ec8475b5f410b09372c6a7ac5af",
-      "body_fr": "4a9e09cef98dee01c7f27c27cc6beeba4710196e4112f0ffca5fedd09841cb42",
-      "body_ja": "d63401165a1371245c0aa4bf02b087221c8cfb5426418ced03a3c0f0787e0913"
+      "body": "1ab246b8fb3b7fd828a4a32a268302be1f51df9fc90f68455e066b70b67f2a97",
+      "body_de": "967d1030d348647f6fa1b2305d3441e3f06931664671e98f8c0e9064c86976bd",
+      "body_fr": "1a42bff201b113ba727dbdf59ec289aa0a264c89c739196714b0719b71ac1280",
+      "body_ja": "d9d19fb5b69ff3960748096702d8b69d2e895ea97d1396c28c8f808fe814545b"
     },
     "78": {
       "body": "bdef748214da19f074fe8fdaab97614ccbea9ce7e8034008286acbe94406c064",
@@ -348,6 +348,22 @@
       "review_de": "ce2faf26ceb58a3eff8b3bf91884aa1485d908b3b770375286aa724832044ded",
       "review_fr": "36545638cd3afc19dc8e4561b539e7cf929c94b9f68fc1793fa713471b5de284",
       "review_ja": "051db1326378521c6842a01fcef49324da4bf53b2772c86626286a18eec81afd"
+    },
+    "88": {
+      "detail": "6d589c89de61a80751df1817fd1ad677af79b2932c2f523db45fa200eca5b8b2",
+      "review": "170c27a482f47719f6b6e468edbea1c4c879b5afa8ad91149116c0215c8af9f8",
+      "detail_de": "85c6964d9225f999d4db3eb772a9d57ab6ab79c00fab047b38d6d1d079cdf05a",
+      "review_de": "d25cc31f9adab811ec6de6b071cd9fa20e9f3078701f3b08833af08a8c84372a",
+      "detail_fr": "ed30215778dab31a0fb6c417731e336e7aa47cc4d4872e60a270e2dbf4250e57",
+      "detail_ja": "f386d2219daa3a32257ea9eb93016e51090c99360ecda533fe41cd048f52e3fd",
+      "review_fr": "9b2f580111c0837b693062d71afcbd0031b6fa483eca2d1ab8c58c41b0abfdda",
+      "review_ja": "5035732a4b81e718c7d98469061ea873a180c28d80d5fa0c5f75f7df756822a4"
+    },
+    "95": {
+      "review": "3c91bbea0f80712c25b9d206ce306b3f15477cb54c91af8064fe2d2738b876ae",
+      "review_de": "0afe75be0fbadd4f0076476199f3e7e1f7126a3a59e22f4c4fb90a64ba4270d6",
+      "review_fr": "55aea1d294b07762ce29e08db15b6f52e8bd6598fb9853429600d1910a7b0fba",
+      "review_ja": "509eebe93ee28d55f9e92c464400c3b34dc0d1dbf0f68ac30c9e8efcf562437b"
     }
   },
   "content/page_text.json": {
